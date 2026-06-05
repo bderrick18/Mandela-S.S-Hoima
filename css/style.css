@@ -1,0 +1,424 @@
+:root {
+    --primary: green;           /* Forest Green */
+    --primary-light: #2e5c4a;
+    --accent-purple: #6b4e9e;     /* Kiryateete */
+    --accent-blue: #2a7ab8;       /* Bujwahya */
+    --gold: #f5a425;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+    color: #333;
+}
+
+.about-hero {
+            padding: 100px 5% 40px;
+            background:  url('images/ma.jpg') center/cover no-repeat;
+            color: whitesmoke;
+            text-align: center;
+        }
+
+header {
+    background-color: var(--primary);
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* ================== NAVBAR STYLING ================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 6%;
+    background: var(--primary);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    max-width: 1400px;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: white;
+}
+
+.school-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+}
+
+.nav-links li a:hover {
+    color: var(--gold);
+}
+
+/* Hamburger Icon */
+.hamburger {
+    font-size: 1.9rem;
+    color: white;
+    cursor: pointer;
+    display: none;
+    z-index: 1001;
+}
+
+/* ================== MOBILE MENU ================== */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 85px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 85px);
+        background: var(--primary);
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 4rem;
+        gap: 2.5rem;
+        transition: all 0.4s ease-in-out;
+        z-index: 999;
+    }
+
+ .social-links a {
+            font-size: 1.7rem;
+            margin: 0 10px;
+            color: white;
+            transition: 0.3s;
+        }
+        .social-links a:hover {
+            color: #a5d6a7;
+            transform: translateY(-5px);
+        }
+
+    
+    .nav-links.active {
+        left: 0;
+    }
+
+    .nav-links li a {
+        font-size: 1.25rem;
+        color: white;
+    }
+
+    .logo {
+        font-size: 1.8rem;
+    }
+
+    .school-logo {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+/* Hero */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(30,58,47,0.85), rgba(30,58,47,0.85)), 
+                url('images/hero.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 3.8rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+}
+
+ /* Footer */
+footer {
+    background-color: green;
+    color: white;
+    padding: 1rem 5%;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.footer-left,
+.footer-right {
+    flex: 1;
+}
+
+.footer-left {
+    text-align: left;
+    padding-right: 2rem;
+    border-right: 2px solid rgba(255,255,255,0.3);
+}
+
+.footer-right {
+    text-align: center;
+    padding-left: 2rem;
+}
+
+.footer-logo {
+    font-size: 1.6rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.5rem;
+}
+
+.footer-logo img {
+    width: 45px;
+    height: 45px;
+}
+
+.footer-left p,
+.footer-right p {
+    margin: 0.3rem 0;
+    font-size: 0.95rem;
+}
+
+.social-links {
+    margin: 0.8rem 0;
+}
+
+.social-links a {
+    color: white;
+    font-size: 1.2rem;
+    margin: 0 8px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #a5d6a7;
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: row;
+        gap: 1rem;
+    }
+
+    .footer-left,
+    .footer-right {
+        padding: 0 0.5rem;
+    }
+
+    .footer-logo {
+        font-size: 1.1rem;
+    }
+
+    .footer-logo img {
+        width: 35px;
+        height: 35px;
+    }
+ 
+    .footer-left p,
+    .footer-right p {
+        font-size: 0.8rem;
+    }
+
+    .social-links a {
+        font-size: 1rem;
+        margin: 0 4px;
+    }
+}
+.footer-left p i {
+    width: 20px;
+    color: #a5d6a7;
+    margin-right: 6px;
+}
+
+/* Buttons */
+.btn {
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: 0.4s;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-purple { background: var(--accent-purple); color: white; }
+.btn-blue { background: var(--accent-blue); color: white; }
+
+.btn:hover { transform: scale(1.08); }
+
+p {
+    text-align: justify;
+}
+
+.map-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 1rem auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 250px;
+    border: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background: var(--primary);
+        flex-direction: column;
+        padding-top: 3rem;
+        transition: 0.4s;
+    }
+    .nav-links.active { left: 0; }
+}
+
+/* Make table horizontally scrollable */
+/* SCROLL CONTAINER */
+.table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #ddd;
+}
+
+/* TABLE MUST NOT SHRINK */
+.table-wrapper table {
+    width: max-content;   /* KEY FIX */
+    min-width: 100%;      /* keeps full width on desktop */
+    border-collapse: collapse;
+}
+
+/* CELLS */
+.table-wrapper th,
+.table-wrapper td {
+    border: 1px solid #ccc;
+    padding: 10px 14px;
+    white-space: nowrap;  /* prevents text wrapping */
+    text-align: center;
+}
+
+/* HEADER FIXED */
+.table-wrapper th {
+    background: #2e7d32;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
+
+/* FIRST COLUMN FIXED (NAMES) */
+.table-wrapper td:first-child,
+.table-wrapper th:first-child {
+    position: sticky;
+    left: 0;
+    background: green;
+    color:white;
+    z-index: 4;
+    font-weight: bold;
+    box-shadow: 2px 0 6px rgba(0,0,0,0.15);
+}
+
+/* ensure header first column stays green */
+.table-wrapper th:first-child {
+    background: #2e7d32;
+    color: white;
+}
+
+.table-scroll {
+    width: 100%;
+}
+
+/* TABLE SHRINKS TO SCREEN */
+.table-scroll table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* IMPORTANT: forces shrinking */
+}
+
+/* CELLS */
+.table-scroll th,
+.table-scroll td {
+    border: 1px solid #ddd;
+    padding: 8px 6px;
+    text-align: center;
+    font-size: 13px;
+    word-wrap: break-word;
+}
+
+/* HEADER */
+.table-scroll th {
+    background: #2e7d32;
+    color: white;
+    font-size: 13px;
+}
+
+/* FIRST COLUMN (NAMES) */
+.table-scroll td:first-child,
+.table-scroll th:first-child {
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .table-scroll th,
+    .table-scroll td {
+        font-size: 11px;
+        padding: 6px 4px;
+    }
+}

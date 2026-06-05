@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Campuses - Mandela Secondary School Hoima</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700,800" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+        .campuses-hero {
+            padding: 140px 5% 80px;
+            background: linear-gradient(rgba(1, 39, 1, 0.85), rgba(1, 39, 1, 0.85)),
+                        url('images/campuses-hero.jpg') center/cover no-repeat;
+            color: white;
+            text-align: center;
+        }
+
+        .campuses-container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 3rem;
+        }
+
+        .about-hero {
+            padding: 100px 5% 40px;
+            background: url('images/ma.jpg') center/cover no-repeat;
+            color: whitesmoke;
+            text-align: center;
+        }
+
+
+
+        .campus-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+        }
+
+        .campus-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .campus-header {
+            padding: 1.8rem;
+            text-align: center;
+            color: white;
+        }
+
+        .kiryateete-header { background: var(--accent-purple); }
+        .bujwahya-header { background: var(--accent-blue); }
+
+        .campus-body {
+            padding: 2rem;
+        }
+
+        .campus-body p {
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .campuses-container {
+                grid-template-columns: 1fr;
+            }
+            .campuses-hero {
+                padding: 100px 5% 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Consistent Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo.png" 
+                     alt="Mandela Secondary School Logo" 
+                     class="school-logo" style="width: 60px; height: 60px; object-fit: contain;">
+                MANDELA <span>S.S</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="campuses.html">Campuses</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="fees.html">Fees</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </nav>
+    </header>
+
+
+  <!-- Hero & Calculator Content (same as before) -->
+
+<section class="about-hero">
+        <div style="max-width: 1100px; margin: auto;">
+            <h1 style="font-size: 3.3rem; margin-top:0.1rem; margin-bottom: 0.8rem;">Our Two Campuses</h1>
+            <p style="font-size: 1.35rem; opacity: 0.95; text-align: center">"Two campuses, one mission — Excellence in Education"</p>
+        </div>
+    </section> 
+
+
+    <section style="padding: 60px 5% 100px; background: #f8f9fa;">
+        <div class="campuses-container">
+            
+            <!-- Kiryateete Campus -->
+            <div class="campus-card">
+                <div class="campus-header kiryateete-header">
+                    <h2>Kiryateete Main Campus</h2>
+                </div>
+                <div class="campus-body">
+                    <p><strong>Location:</strong> Kiryateete West, Hoima City</p>
+                    <p>This is the pioneer campus established in 2000. It offers both O-Level and A-Level with strong emphasis on academics, discipline, and co-curricular activities.</p>
+                    <p><strong>Facilities:</strong> Modern classrooms, Library, Computer Lab, Sports grounds, and Boarding facilities.</p>
+                    <a href="campuses/kiryateete.html" class="btn" style="background: var(--accent-purple); color: white;">Explore Kiryateete Campus →</a>
+                </div>
+            </div>
+
+            <!-- Bujwahya Campus -->
+            <div class="campus-card">
+                <div class="campus-header bujwahya-header">
+                    <h2>Bujwahya Annex Campus</h2>
+                </div>
+                <div class="campus-body">
+                    <p><strong>Location:</strong> Bujwahya, Behind Omukama’s Palace, Hoima</p>
+                    <p>Established in 2007, this campus specializes in Science, Technology, and Innovation while maintaining high academic standards.</p>
+                    <p><strong>Facilities:</strong> Well-equipped Science Labs, ICT Center, Agricultural section, and spacious dormitories.</p>
+                    <a href="campuses/bujwahya.html" class="btn" style="background: var(--accent-blue); color: white;">Explore Bujwahya Campus →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consistent Footer -->
+     <footer>
+    <div class="footer-container">
+
+        <!-- Left Column -->
+        <div class="footer-left">
+            <div class="footer-logo">
+                <img src="images/logo.png" alt="Logo">
+                Mandela <span style="color:#a5d6a7;">SS</span> Hoima
+            </div>
+
+            <p>
+    <i class="fas fa-map-marker-alt"></i>
+    Hoima City, Uganda
+</p>
+
+<p>
+    <i class="fas fa-phone"></i>
+    +256 XXX XXX XXX
+</p>
+
+<p>
+    <i class="fas fa-envelope"></i>
+    info@mandelass.ac.ug
+</p>
+        </div>
+
+        <!-- Right Column -->
+        <div class="footer-right">
+
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+                <!-- X (Twitter) -->
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                
+            </div>
+
+            <p style=text-align:center;>&copy; 2026 Mandela Secondary School Hoima </p><marquee><p><i>"Designed by Derrick Businge</i></p></marquee>
+
+        </div>
+
+    </div>
+</footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Hamburger Menu - FIXED & WORKING
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Change icon to X when open
+            if (navLinks.classList.contains('active')) {
+                hamburger.innerHTML = '&times;';
+            } else {
+                hamburger.innerHTML = '☰';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bujwahya Campus - Mandela SS Hoima</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700,800" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+        body{ background: url('../images/ma.jpg') center/cover no-repeat;}
+
+
+        .campus-hero {
+            padding: 140px 5% 80px;
+            background: linear-gradient(rgba(1,39,1,0.8), rgba(1,39,1,0.8)), 
+                        url('../images/bujwahya.jpg') center/cover no-repeat;
+            color: white;
+            text-align: center;
+        }
+
+        .tab-menu {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 85px;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: #f1f1f1;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 60px 5%;
+        }
+        .tab-content p{text-align: center;}
+        .tab-content h1{color:#1976d2;}
+
+        .tab-content.active {
+            display: block;
+        }
+
+
+.back-home-btn {
+    background: var(--gold);
+    color: var(--primary);
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.back-home-btn:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* ================== MOBILE RESPONSIVE ================== */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 1rem 5%;
+        gap: 12px;
+    }
+    
+    .logo {
+        margin-bottom: 1px;
+    }
+    
+    .back-home-btn {
+        order: 2;           /* Push below logo */
+        width: 40%;
+        text-align: center;
+        padding: 5px 10px;
+        font-size: 0.7rem;
+    }
+    
+    .hamburger {
+        display: none;      /* Removed hamburger as requested */
+    }
+}
+
+
+
+ .about-hero {
+            padding: 100px 5% 50px;
+            background: url('../images/ma.jpg') center/cover no-repeat;
+            color: whitesmoke;
+            text-align: center;
+        }
+
+
+
+
+
+
+
+.campus-hero {
+            padding: 160px 5% 90px;
+            background: linear-gradient(rgba(1,39,1,0.75), rgba(1,39,1,0.75)), 
+                        url('../images/bujwahya.jpg') center/cover no-repeat;
+            color: white;
+            text-align: center;
+        }
+
+        .campus-section {
+            padding: 80px 5%;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+            .staff-card p {
+    margin-bottom: 1rem;
+    text-align: center;
+    font-weight: 500;
+    color: #555;
+        }
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .facility-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+
+
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.8rem;
+}
+
+.leadership .staff-card {
+    padding: 1.8rem;
+}
+
+.staff-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.staff-card:hover {
+    transform: translateY(-8px);
+}
+
+.staff-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primary);
+    margin-bottom: 1rem;
+}
+
+.staff-card.leader img {
+    width: 160px;
+    height: 160px;
+    border-width: 5px;
+    text-align: center;
+}
+
+
+/* Contact Icons - Spacing + Real Colors + No Underline */
+.contact-info {
+    margin-top: 15px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-link {
+    color: #333;
+    font-size: 1.45rem;
+    transition: all 0.3s ease;
+    padding: 8px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    text-decoration: none;           /* Removes underline */
+    border: none;
+}
+
+.contact-link:hover {
+    transform: scale(1.15);
+    background: rgba(0,0,0,0.05);
+}
+
+/* Phone Icon - Green */
+.contact-link[href^="tel"] {
+    color: #2e7d32;
+}
+
+.contact-link[href^="tel"]:hover {
+    color: #1b5e20;
+    background: rgba(46, 125, 50, 0.1);
+}
+
+/* Email Icon - Blue */
+.contact-link[href^="mailto"] {
+    color: #1976d2;
+}
+
+.contact-link[href^="mailto"]:hover {
+    color: #1565c0;
+    background: rgba(25, 118, 210, 0.1);
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+  <header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="../images/logo.png" 
+                 alt="Mandela SS Logo" 
+                 class="school-logo" style="width:60px;height:60px;">
+            MANDELA <span>S.S</span>
+        </div>
+        
+        <!-- Back to Home Button -->
+        <a href="../index.html" class="back-home-btn" id="backHomeBtn">
+            ← Back to Home
+        </a>
+        
+        <div class="hamburger" id="hamburger">☰</div>
+    </nav>
+</header>
+
+    <!-- Hero -->
+<!-- Contact Hero -->
+    <section class="about-hero">
+        <div style="max-width: 1100px; margin: auto;">
+            <h1 style="font-size: 3.3rem; margin-top:0.8rem; margin-bottom: 0.8rem;">Bujwahya Annex Campus</h1>
+            <p style="font-size: 1.35rem; opacity: 0.95; text-align: center">Science • Technology • Innovation.</p>
+        </div>
+    </section>
+
+  <!--   <section class="campus-hero">
+        <h1></h1>
+        <p style="font-size:1.4rem;">Science • Technology • Innovation</p>
+    </section>
+ -->
+    <!-- Tab Menu -->
+<!--     <!-- Campus Name + Tab Menu -->
+<!-- <section style="padding: 100px 5% 20px; background: #f8f9fa; text-align: center;">
+    <h1 style="font-size: 3.2rem; color: var(--primary); margin-bottom: 1rem;">
+        Bujwahya Campus
+    </h1>
+    <p style="font-size: 1.3rem; color: #555; max-width: 700px; margin: 0 auto 2rem;">
+        Science • Technology • Innovation
+    </p>
+</section> --> 
+
+<!-- Tab Menu -->
+<div class="tab-menu">
+    <!-- <button class="tab-btn"  >hgkfjgtigitgjkdfgjkfgjklg</button> -->
+    <button class="tab-btn active" onclick="showTab(0)">About</button>
+    <button class="tab-btn" onclick="showTab(1)">Staff</button>
+    <button class="tab-btn" onclick="showTab(2)">Facilities</button>
+    <button class="tab-btn" onclick="showTab(3)">Gallery</button>
+    <button class="tab-btn" onclick="showTab(4)">Projects</button>
+    <!-- <button class="tab-btn" onclick="showTab(5)">Projects</button> -->
+</div>
+
+    <!-- Tab Contents -->
+    <div id="tab0" class="tab-content active">
+        <!-- <h2>About Bujwahya Campus</h2>
+        <p>Established in 2007, this campus is our center for Science, Technology and Innovation...</p> -->
+
+
+<section class="campus-section" style="background: #f8f9fa;">
+        <div style="max-width: 1200px; margin: auto; text-align: center;">
+            <h2 style="color: var(--primary);">About Bujwahya Campus</h2>
+            <p style="font-size: 1.2rem; max-width: 900px; margin: 2rem auto;">
+                Established in 2007, Bujwahya Campus is our modern annex campus located behind the Omukama’s Palace. 
+                It is specially designed to promote Science, Technology, and Innovation while maintaining the high moral standards of Mandela SS.
+            </p>
+        </div>
+    </section>
+
+    <!-- Key Statistics -->
+    <section class="campus-section">
+        <div style="max-width: 1200px; margin: auto;">
+            <h2 style="text-align: center; color: var(--primary); margin-bottom: 3rem;">Campus at a Glance</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 style="color: var(--accent-blue); font-size: 2.5rem;">600+</h3>
+                    <p>Students</p>
+                </div>
+                <div class="stat-card">
+                    <h3 style="color: var(--accent-blue); font-size: 2.5rem;">15+</h3>
+                    <p>Modern Science Labs</p>
+                </div>
+                <div class="stat-card">
+                    <h3 style="color: var(--accent-blue); font-size: 2.5rem;">2007</h3>
+                    <p>Established</p>
+                </div>
+                <div class="stat-card">
+                    <h3 style="color: var(--accent-blue); font-size: 2.5rem;">98%</h3>
+                    <p>Pass Rate (Recent UCE)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities -->
+    <section class="campus-section" style="background: #f8f9fa;">
+        <div style="max-width: 1200px; margin: auto;">
+            <h2 style="text-align: center; color: var(--primary); margin-bottom: 3rem;">Our Facilities</h2>
+            <div class="facilities-grid">
+                <div class="facility-item">
+                    <i class="fas fa-flask fa-3x" style="color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                    <h3>Science Laboratories</h3>
+                    <p>Well-equipped Physics, Chemistry & Biology labs</p>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-laptop fa-3x" style="color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                    <h3>ICT & Computer Lab</h3>
+                    <p>Modern computer laboratory with internet access</p>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-seedling fa-3x" style="color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                    <h3>Agricultural Section</h3>
+                    <p>Practical farming and agribusiness training</p>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-bed fa-3x" style="color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                    <h3>Spacious Dormitories</h3>
+                    <p>Comfortable boarding facilities for boys and girls</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="campus-section" style="text-align: center; background: var(--primary); color: white;">
+        <h2>Ready to Join Bujwahya Campus?</h2>
+        <p style="font-size: 1.2rem; max-width: 700px; margin: 1.5rem auto;">
+            Experience quality science education in a conducive environment.
+        </p>
+        <a href="../admissions.html" class="btn" style="background: var(--gold); color: var(--primary); padding: 16px 40px; font-size: 1.1rem;">
+            Apply Now
+        </a>
+    </section>
+
+
+
+
+
+    </div>
+
+
+   <div id="tab1" class="tab-content">
+    <h1 style="text-align:center; color:var(--primary); margin-bottom:3rem;">Our Dedicated Staff</h1>
+
+ <!-- Leadership Team - Bigger Photos -->
+    <h1 style="  margin:2.5rem 0 1.5rem; text-align:center;">Chairman Board of Directors</h1>
+    <div class="staff-grid leadership">
+        <div class="staff-card leader">
+            <img src="https://via.placeholder.com/180x180/1e3a2f/ffffff?text=Principal" alt="Principal">
+            <h4>Hon. Dr. Lawrence Bategeka Nkooto</h4>
+            <p>Founder & Chairman</p>
+            <div class="contact-info">
+                <a href="tel:+256700000000" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:chairman@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Leadership Team - Bigger Photos -->
+    <h1 style="  margin:2.5rem 0 1.5rem; text-align:center;">Leadership Team</h1>
+    <div class="staff-grid leadership">
+        <div class="staff-card leader">
+            <img src="https://via.placeholder.com/180x180/1e3a2f/ffffff?text=Principal" alt="Principal">
+            <h4>Mr. Nzigu Francis</h4>
+            <p>Principal Mandela Schools</p>
+            <div class="contact-info">
+                <a href="tel:+256700000001" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:principal@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+        <div class="staff-card leader">
+            <img src="https://via.placeholder.com/180x180/2e7d32/ffffff?text=Headteacher" alt="Headteacher">
+            <h4>Mr. Ndiwalana Rolland</h4>
+            <p>Headteacher</p>
+            <div class="contact-info">
+                <a href="tel:+256700000002" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:headteacher@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+        <div class="staff-card leader">
+            <img src="https://via.placeholder.com/180x180/9c27b0/ffffff?text=Deputy" alt="Deputy 1">
+            <h4>Mrs. Kangume Joyce</h4>
+            <p>Deputy Headteacher (Academics)</p>
+            <div class="contact-info">
+                <a href="tel:+256700000003" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:deputy.academics@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+        <div class="staff-card leader">
+            <img src="https://via.placeholder.com/180x180/2e7d32/ffffff?text=Deputy" alt="Deputy 2">
+            <h4>Mr. David Mwesigwa</h4>
+            <p>Deputy Headteacher (Administration)</p>
+            <div class="contact-info">
+                <a href="tel:+256700000004" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:deputy.admin@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deans -->
+    <h1 style="  margin:3rem 0 1.5rem; text-align:center;">School Deans</h1>
+    <div class="staff-grid">
+        <div class="staff-card">
+            <img src="https://via.placeholder.com/140x140/2e7d32/ffffff?text=Dean1" alt="">
+            <h4>Mr. Robert Musinguzi</h4>
+            <p>Dean of Studies</p>
+            <div class="contact-info">
+                <a href="tel:+256700000005" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:dean.studies@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+        <div class="staff-card">
+            <img src="https://via.placeholder.com/140x140/9c27b0/ffffff?text=Dean2" alt="">
+            <h4>Mrs. Sarah Nalubega</h4>
+            <p>Dean of Students</p>
+            <div class="contact-info">
+                <a href="tel:+256700000006" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:dean.students@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teachers -->
+    <h1 style="  margin:3rem 0 1.5rem; text-align:center;">Teaching Staff</h1>
+    <div class="staff-grid">
+        <div class="staff-card">
+            <img src="https://via.placeholder.com/140x140/1e3a2f/ffffff?text=Sci" alt="">
+            <h4>Mr. Moses Byaruhanga</h4>
+            <p>Physics & Mathematics</p>
+            <div class="contact-info">
+                <a href="tel:+256700000007" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:moses.byaruhanga@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+        <div class="staff-card">
+            <img src="https://via.placeholder.com/140x140/9c27b0/ffffff?text=Bio" alt="">
+            <h4>Mrs. Fatuma Nansubuga</h4>
+            <p>Biology & Chemistry</p>
+            <div class="contact-info">
+                <a href="tel:+256700000008" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:fatuma.nansubuga@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+        <div class="staff-card">
+            <img src="https://via.placeholder.com/140x140/2e7d32/ffffff?text=Eng" alt="">
+            <h4>Mr. Alex Mpairwe</h4>
+            <p>English & Literature</p>
+            <div class="contact-info">
+                <a href="tel:+256700000009" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:alex.mpairwe@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+        <div class="staff-card">
+            <img src="https://via.placeholder.com/140x140/9c27b0/ffffff?text=Hist" alt="">
+            <h4>Mrs. Lydia Katusabe</h4>
+            <p>History & Geography</p>
+            <div class="contact-info">
+                <a href="tel:+256700000010" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:lydia.katusabe@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Non-Teaching Staff -->
+    <h1 style="  margin:3rem 0 1.5rem; text-align:center;">Non-Teaching Staff</h1>
+    <div class="staff-grid">
+        <div class="staff-card">
+            <img src="https://via.placeholder.com/140x140/2e7d32/ffffff?text=Admin" alt="">
+            <h4>Mr. Emmanuel Ssemakula</h4>
+            <p>School Administrator</p>
+            <div class="contact-info">
+                <a href="tel:+256700000011" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:emmanuel.ssemakula@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+        <div class="staff-card">
+            <img src="https://via.placeholder.com/140x140/9c27b0/ffffff?text=Finance" alt="">
+            <h4>Mrs. Grace Nambi</h4>
+            <p>Finance Officer</p>
+            <div class="contact-info">
+                <a href="tel:+256700000012" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:grace.nambi@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+        <div class="staff-card">
+            <img src="https://via.placeholder.com/140x140/2e7d32/ffffff?text=Lab" alt="">
+            <h4>Mr. Peter Kizza</h4>
+            <p>Laboratory Technician</p>
+            <div class="contact-info">
+                <a href="tel:+256700000013" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:peter.kizza@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+        <div class="staff-card">
+            <img src="https://via.placeholder.com/140x140/9c27b0/ffffff?text=Nurse" alt="">
+            <h4>Mrs. Ruth Nabwire</h4>
+            <p>School Nurse</p>
+            <div class="contact-info">
+                <a href="tel:+256700000014" class="contact-link" title="Call">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:ruth.nabwire@mandelaschools.com" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+        <!-- Tab 2 - Facilities -->
+    <div id="tab2" class="tab-content">
+        <h1 style="text-align:center;  margin-bottom:3rem;">Our Facilities</h1>
+        <div class="facilities-grid">
+            <div class="facility-item">
+                <i class="fas fa-flask fa-4x" style="color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                <h3>Science Laboratories</h3>
+                <p>Well-equipped Physics, Chemistry & Biology labs with modern equipment</p>
+            </div>
+            <div class="facility-item">
+                <i class="fas fa-laptop fa-4x" style="color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                <h3>ICT & Computer Lab</h3>
+                <p>Modern computer laboratory with high-speed internet and 50+ computers</p>
+            </div>
+            <div class="facility-item">
+                <i class="fas fa-seedling fa-4x" style="color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                <h3>Agricultural Section</h3>
+                <p>Practical farming and agribusiness training for students</p>
+            </div>
+            <div class="facility-item">
+                <i class="fas fa-bed fa-4x" style="color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                <h3>Spacious Dormitories</h3>
+                <p>Comfortable boarding facilities for boys and girls with 24/7 security</p>
+            </div>
+            <div class="facility-item">
+                <i class="fas fa-shoe-prints fa-4x" style="color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                <h3>Playground & Sports Complex</h3>
+                <p>Football, basketball, volleyball and athletics field</p>
+            </div>
+            <div class="facility-item">
+                <i class="fas fa-car fa-4x" style="color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                <h3>School Transport</h3>
+                <p>Well-maintained buses and staff vehicles for safe transportation</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 3 - Gallery -->
+    <div id="tab3" class="tab-content">
+        <h1 style="text-align:center;   margin-bottom:3rem;">School Gallery</h1>
+        <div style="max-width: 1200px; margin: auto;">
+            <div class="facilities-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                <div class="facility-item" style="padding: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-radius: 12px;">
+                    <img src="https://via.placeholder.com/400x300/2e7d32/ffffff?text=Graduation+2025" alt="Graduation" style="width:100%; height:200px; object-fit:cover; border-radius:8px;">
+                    <h4 style="margin-top:12px;">Recent Graduation Ceremony</h4>
+                </div>
+                <div class="facility-item" style="padding: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-radius: 12px;">
+                    <img src="https://via.placeholder.com/400x300/1e3a2f/ffffff?text=Science+Lab" alt="Science Lab" style="width:100%; height:200px; object-fit:cover; border-radius:8px;">
+                    <h4 style="margin-top:12px;">Science Laboratory</h4>
+                </div>
+                <div class="facility-item" style="padding: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-radius: 12px;">
+                    <img src="https://via.placeholder.com/400x300/9c27b0/ffffff?text=Boarding+Facility" alt="Boarding" style="width:100%; height:200px; object-fit:cover; border-radius:8px;">
+                    <h4 style="margin-top:12px;">Boys & Girls Dormitories</h4>
+                </div>
+                <div class="facility-item" style="padding: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-radius: 12px;">
+                    <img src="https://via.placeholder.com/400x300/2e7d32/ffffff?text=Football+Match" alt="Sports" style="width:100%; height:200px; object-fit:cover; border-radius:8px;">
+                    <h4 style="margin-top:12px;">Football Match</h4>
+                </div>
+                <div class="facility-item" style="padding: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-radius: 12px;">
+                    <img src="https://via.placeholder.com/400x300/1e3a2f/ffffff?text=Agro+Section" alt="Agriculture" style="width:100%; height:200px; object-fit:cover; border-radius:8px;">
+                    <h4 style="margin-top:12px;">Agricultural Section</h4>
+                </div>
+                <div class="facility-item" style="padding: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-radius: 12px;">
+                    <img src="https://via.placeholder.com/400x300/9c27b0/ffffff?text=ICT+Lab" alt="ICT Lab" style="width:100%; height:200px; object-fit:cover; border-radius:8px;">
+                    <h4 style="margin-top:12px;">ICT & Computer Lab</h4>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:2rem; color:white;">Additional photos will be uploaded soon. Please check back later for updates...</p>
+        </div>
+    </div>
+
+    <!-- Tab 4 - Projects -->
+    <div id="tab4" class="tab-content">
+        <h1 style="text-align:center;  ; margin-bottom:3rem;">Student Projects & Innovations</h1>
+        <div style="max-width: 1200px; margin: auto;">
+            <div class="facilities-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                <div class="facility-item" style="padding: 1.2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-radius: 12px;">
+                    <img src="https://via.placeholder.com/400x300/2e7d32/ffffff?text=Smart+Class" alt="Smart Class" style="width:100%; height:200px; object-fit:cover; border-radius:8px;">
+                    <h4 style="margin-top:12px;">Smart Classroom Project</h4>
+                    <p>Full digital learning environment with interactive boards</p>
+                </div>
+                <div class="facility-item" style="padding: 1.2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-radius: 12px;">
+                    <img src="https://via.placeholder.com/400x300/1e3a2f/ffffff?text=Robot" alt="Robot" style="width:100%; height:200px; object-fit:cover; border-radius:8px;">
+                    <h4 style="margin-top:12px;">Robotics Club Project</h4>
+                    <p>Students built working robots for STEM competition</p>
+                </div>
+                <div class="facility-item" style="padding: 1.2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-radius: 12px;">
+                    <img src="https://via.placeholder.com/400x300/9c27b0/ffffff?text=Science+Fair" alt="Science Fair" style="width:100%; height:200px; object-fit:cover; border-radius:8px;">
+                    <h4 style="margin-top:12px;">Science Fair 2025</h4>
+                    <p>Best project award – “Smart Waste Management System”</p>
+                </div>
+                <div class="facility-item" style="padding: 1.2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-radius: 12px;">
+                    <img src="https://via.placeholder.com/400x300/2e7d32/ffffff?text=Agri+Project" alt="Agri Project" style="width:100%; height:200px; object-fit:cover; border-radius:8px;">
+                    <h4 style="margin-top:12px;">Agribusiness Project</h4>
+                    <p>Organic vegetable farming and marketing initiative</p>
+                </div>
+                <div class="facility-item" style="padding: 1.2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-radius: 12px;">
+                    <img src="https://via.placeholder.com/400x300/1e3a2f/ffffff?text=Web+Project" alt="Web Project" style="width:100%; height:200px; object-fit:cover; border-radius:8px;">
+                    <h4 style="margin-top:12px;">Web Development Project</h4>
+                    <p>School website and digital library built by students</p>
+                </div>
+                <div class="facility-item" style="padding: 1.2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-radius: 12px;">
+                    <img src="https://via.placeholder.com/400x300/9c27b0/ffffff?text=Innovation" alt="Innovation" style="width:100%; height:200px; object-fit:cover; border-radius:8px;">
+                    <h4 style="margin-top:12px;">Innovation & Invention Club</h4>
+                    <p>Students creating solar-powered devices and apps</p>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:2rem; color:white;">Ongoing student projects and innovations will be showcased here upon completion...</p>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Your Exact Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <img src="../images/logo.png" alt="Logo">
+                    Mandela <span style="color:#a5d6a7;">SS</span> Hoima
+                </div>
+                <p><i class="fas fa-map-marker-alt"></i> Hoima City, Uganda</p>
+                <p><i class="fas fa-phone"></i> +256 XXX XXX XXX</p>
+                <p><i class="fas fa-envelope"></i> info@mandelass.ac.ug</p>
+            </div>
+            <div class="footer-right">
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p style="text-align:center;">&copy; 2026 Mandela Secondary School Hoima</p>
+                <marquee><p><i>"Designed by Derrick Businge"</i></p></marquee>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') ? '&times;' : '☰';
+        });
+
+        // Tab System
+        function showTab(n) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById('tab' + n).classList.add('active');
+            document.querySelectorAll('.tab-btn')[n].classList.add('active');
+        }
+    </script>
+</body>
+</html>

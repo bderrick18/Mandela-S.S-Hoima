@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Events - Mandela SS Hoima</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    
+<style>
+.social-links a {
+            font-size: 1.7rem;
+            margin: 0 10px;
+            color: white;
+            transition: 0.3s;
+        }
+        .social-links a:hover {
+            color: #a5d6a7;
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgb(1, 39, 1);
+            color: white;
+            padding: 1.8rem 5% 1.2rem;
+            text-align: center;
+        }
+</style>
+
+
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Mandela <span>SS</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </nav>
+    </header>
+
+    <section style="padding:100px 5%;">
+        <h1 style="text-align:center; color:var(--primary);">News & Events</h1>
+        
+        <div style="max-width:900px; margin:3rem auto;">
+            <div class="card" style="margin-bottom:2rem; padding:2rem;">
+                <h3>2026 Term 1 Opening</h3>
+                <p><strong>Date:</strong> February 2, 2026</p>
+            </div>
+            <div class="card" style="padding:2rem;">
+                <h3>Inter-Campus Sports Day</h3>
+                <p><strong>Date:</strong> March 15, 2026</p>
+            </div>
+        </div>
+    </section>
+
+
+<footer>
+        <div style="max-width: 1200px; margin: auto; padding: 2rem 5% 1.2rem; text-align: center;">
+            <div class="logo" style="font-size: 2.2rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; gap: 12px;">
+                <img src="images/logo.png" alt="Logo" style="width: 55px; height: 55px;">
+                Mandela <span style="color:#a5d6a7;">SS</span> Hoima
+            </div>
+            <p>Hoima City, Uganda</p>
+            <p>+256 XXX XXX XXX | info@mandelass.ac.ug</p>
+
+            <div class="social-links" style="margin: 2rem 0;">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+
+            <p>&copy; 2026 Mandela Secondary School Hoima. All Rights Reserved.</p>
+            <p style="margin-top: 1rem; opacity: 0.85;">Designed by Derrick Businge</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Hamburger Menu - FIXED & WORKING
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Change icon to X when open
+            if (navLinks.classList.contains('active')) {
+                hamburger.innerHTML = '&times;';
+            } else {
+                hamburger.innerHTML = '☰';
+            }
+        });
+    </script>
+</body>
+</html>
+
+   

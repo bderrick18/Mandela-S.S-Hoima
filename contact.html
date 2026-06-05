@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Mandela Secondary School Hoima</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700,800" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+   
+    <style>
+        .contact-hero {
+            padding: 140px 5% 80px;
+            background: linear-gradient(rgba(1, 39, 1, 0.85), rgba(1, 39, 1, 0.85)),
+                        url('images/contact-bg.jpg') center/cover no-repeat;
+            color: white;
+            text-align: center;
+        }
+        .contact-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 3rem;
+        }
+        .contact-info {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .contact-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 1.2rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .about-hero {
+            padding: 100px 5% 40px;
+            background: url('images/ma.jpg') center/cover no-repeat;
+            color: whitesmoke;
+            text-align: center;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 160px;
+        }
+        .contact-form button {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .contact-form button:hover {
+            background: var(--gold);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        .info-item {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* ================== NAVBAR & HAMBURGER MENU ================== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 6%;
+            background: var(--primary);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .hamburger {
+            font-size: 1.9rem;
+            color: white;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* ================== RESPONSIVE MEDIA QUERIES FOR SMALL DEVICES ================== */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 85px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 85px);
+                background: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 4rem;
+                gap: 2.5rem;
+                transition: all 0.4s ease;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links a {
+                color: white;
+                font-size: 1.25rem;
+            }
+
+            .contact-hero,
+            .about-hero {
+                padding: 90px 5% 60px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                padding: 0 5%;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1,
+            .contact-hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .contact-form input,
+            .contact-form textarea {
+                font-size: 0.95rem;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Consistent Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo.png" 
+                     alt="Mandela Secondary School Logo" 
+                     class="school-logo" style="width: 60px; height: 60px; object-fit: contain;">
+                MANDELA <span>S.S</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="campuses.html">Campuses</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="fees.html">Fees</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </nav>
+    </header>
+
+    <!-- Contact Hero -->
+    <section class="about-hero">
+        <div style="max-width: 1100px; margin: auto;">
+            <h1 style="font-size: 3.3rem; margin-bottom: 0.8rem;">Contact Us</h1>
+            <p style="font-size: 1.35rem; opacity: 0.95; text-align: center">We’d love to hear from you. Send us your queries, feedback, or admission inquiries.</p>
+        </div>
+    </section>
+        
+    <section style="padding: 60px 5% 80px; background: #f8f9fa;">
+        <div class="contact-container">
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h2 style="color: var(--primary); margin-bottom: 2rem;">Contact Information</h2>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt fa-2x" style="color: var(--primary);"></i>
+                    <div><strong>Main Campus (Kiryateete)</strong><br>Kiryateete West, Hoima City, Uganda</div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt fa-2x" style="color: var(--primary);"></i>
+                    <div><strong>Annex Campus (Bujwahya)</strong><br>Behind Omukama’s Palace, Bujwahya, Hoima</div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone fa-2x" style="color: var(--primary);"></i>
+                    <div><strong>Phone:</strong><br>+256 700 123 456</div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope fa-2x" style="color: var(--primary);"></i>
+                    <div><strong>Email:</strong><br>info@mandelass.ac.ug</div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h2 style="color: var(--primary); margin-bottom: 1.8rem;">Send Us a Message</h2>
+                <form id="contact-form">
+                    <input type="text" placeholder="Your Full Name" required>
+                    <input type="email" placeholder="Your Email Address" required>
+                    <input type="tel" placeholder="Phone Number">
+                    <textarea placeholder="Your Message / Feedback / Inquiry..." rows="7" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <img src="images/logo.png" alt="Logo">
+                    Mandela <span style="color:#a5d6a7;">SS</span> Hoima
+                </div>
+                <p><i class="fas fa-map-marker-alt"></i> Hoima City, Uganda</p>
+                <p><i class="fas fa-phone"></i> +256 XXX XXX XXX</p>
+                <p><i class="fas fa-envelope"></i> info@mandelass.ac.ug</p>
+            </div>
+            <div class="footer-right">
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p style="text-align:center;">&copy; 2026 Mandela Secondary School Hoima</p>
+                <marquee><p><i>"Designed by Derrick Businge"</i></p></marquee>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+     <script>
+        // Hamburger Menu - FIXED & WORKING
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Change icon to X when open
+            if (navLinks.classList.contains('active')) {
+                hamburger.innerHTML = '&times;';
+            } else {
+                hamburger.innerHTML = '☰';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fees - Mandela Secondary School Hoima</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+        .fees-hero {
+            padding: 100px 5% 60px;
+            background: linear-gradient(rgba(1, 39, 1, 0.88), rgba(1, 39, 1, 0.88)),
+                        url('images/fees-hero.jpg') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            margin-top: 85px;
+        }
+
+        .calculator {
+            max-width: 1100px;
+            margin: 2rem auto;
+            background: #1e1e1e;
+            color: white;
+            border-radius: 16px;
+            padding: 1.8rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .total-display {
+            background: #2e7d32;
+            padding: 1.4rem;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 1.8rem;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 10px;
+            margin-bottom: 1.8rem;
+        }
+
+        .fee-btn {
+            padding: 12px 10px;
+            border: 2px solid #444;
+            background: #2a2a2a;
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .fee-btn.active {
+            background: #2e7d32;
+            border-color: #4ade80;
+            color: white;
+            transform: scale(1.04);
+            box-shadow: 0 0 12px rgba(46, 125, 50, 0.5);
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 12px;
+            background: #2a2a2a;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .warning-box {
+            background: #ffebee;
+            color: #c62828;
+            padding: 1.2rem;
+            border-radius: 10px;
+            border-left: 5px solid #d32f2f;
+            margin: 2rem auto;
+            max-width: 1100px;
+        }
+
+
+        .about-hero {
+            padding: 100px 5% 40px;
+            background:  url('images/ma.jpg') center/cover no-repeat;
+            color: whitesmoke;
+            text-align: center;
+        }
+
+        .uneb-box {
+            background: white;
+            color: #333;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(46, 125, 50, 0.3);
+            border-left: 6px solid var(--primary);
+            margin: 3rem auto;
+            max-width: 1100px;
+        }
+        .uneb-box2 {
+            background: white;
+            color: green;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(46, 125, 50, 0.3);
+            /*border-left: 6px solid var(--primary);*/
+            margin: 3rem auto;
+            max-width: 1100px;
+        }
+
+        @media (max-width: 768px) {
+            .calculator { padding: 1.4rem; margin: 1.5rem 5%; }
+            .total-display { font-size: 1.9rem; padding: 1.2rem; }
+            .btn-group { gap: 8px; }
+            .fee-btn { padding: 10px 8px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo.png" 
+                     alt="Mandela Secondary School Logo" 
+                     class="school-logo" style="width: 60px; height: 60px; object-fit: contain;">
+                MANDELA <span>S.S</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="campuses.html">Campuses</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="fees.html">Fees</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </nav>
+    </header>
+
+    <!-- Hero & Calculator Content (same as before) -->
+
+<section class="about-hero">
+        <div style="max-width: 1100px; margin: auto;">
+            <h1 style="font-size: 3.3rem; margin-top:0.1rem; margin-bottom: 0.8rem;">Fees Calculator 2026</h1>
+            <p style="font-size: 1.35rem; opacity: 0.95; text-align: center">"Calculate your fees easily"</p>
+        </div>
+    </section> 
+
+ 
+
+    <div class="calculator">
+        <!-- ... (your calculator content remains the same) ... -->
+        <div class="total-display">
+            TOTAL AMOUNT PAYABLE<br>
+            <span id="totalAmount">0</span> UGX
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem;">
+            <div>
+                <h3>1. SELECT CLASS</h3>
+                <div class="btn-group" id="classButtons">
+                    <button class="fee-btn" data-amount="1328000">S.1</button>
+                    <button class="fee-btn" data-amount="1328000">S.2</button>
+                    <button class="fee-btn" data-amount="1328000">S.3</button>
+                    <button class="fee-btn" data-amount="1428000">S.4</button>
+                    <button class="fee-btn" data-amount="1428000">S.5</button>
+                    <button class="fee-btn" data-amount="1428000">S.6</button>
+                </div>
+
+                <h3>2. SELECT CATEGORY</h3>
+                <div class="btn-group">
+                    <button class="fee-btn active" id="boardingBtn">BOARDING</button>
+                    <button class="fee-btn" id="dayBtn">DAY SCHOLAR</button>
+                </div>
+
+                <h3>3. UNIFORM & REQUIREMENTS</h3>
+                <div class="btn-group" id="additionalItems"></div>
+            </div>
+
+            <div>
+                <div class="warning-box">
+                    <h4><i class="fas fa-exclamation-triangle"></i> IMPORTANT: PAY TO THE CORRECT BANK</h4>
+                    <p style="color:black;"><strong>S.1, S.2 & S.3</strong><br>Centenary Bank Uganda<br><strong>8010001619</strong></p>
+                    <hr>
+                    <p style="color:black;"><strong>S.4, S.5 & S.6</strong><br>Stanbic Bank Uganda<br><strong>9030005908891</strong></p>
+                </div>
+
+                <div id="selectedItems">
+                    <h4>SELECTED ITEMS</h4>
+                    <div id="selectedList" style="min-height: 160px; background:#2a2a2a; padding:1rem; border-radius:10px;"></div>
+                    <hr>
+                    <strong>SUBTOTAL: <span id="subtotal">0</span> UGX</strong>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="clearAll()" style="background:#d32f2f; color:white; padding:12px 30px; border:none; border-radius:8px; margin-top:2rem; cursor:pointer; width:100%;">
+            <i class="fas fa-trash"></i> CLEAR ALL
+        </button>
+    </div>
+
+    <!-- UNEB Section -->
+    <div class="uneb-box">
+        <h2>UNEB REGISTRATION 2025</h2>
+        <p>Every prospective S.4 and S.6 student must pay <strong>UGX 260,000</strong> (included in candidate class fees).</p>
+        <ul>
+            <li>2 photocopies of P.L.E slips for S.4 Candidates</li>
+            <li>2 photocopies of U.C.E results slips for S.6 Candidates</li>
+            <li>1 photocopy of birth certificate</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+    <div class="footer-container">
+
+        <!-- Left Column -->
+        <div class="footer-left">
+            <div class="footer-logo">
+                <img src="images/logo.png" alt="Logo">
+                Mandela <span style="color:#a5d6a7;">SS</span> Hoima
+            </div>
+
+            <p>
+    <i class="fas fa-map-marker-alt"></i>
+    Hoima City, Uganda
+</p>
+
+<p>
+    <i class="fas fa-phone"></i>
+    +256 XXX XXX XXX
+</p>
+
+<p>
+    <i class="fas fa-envelope"></i>
+    info@mandelass.ac.ug
+</p>
+        </div>
+
+        <!-- Right Column -->
+        <div class="footer-right">
+
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+                <!-- X (Twitter) -->
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                
+            </div>
+
+            <p style=text-align:center;>&copy; 2026 Mandela Secondary School Hoima </p><marquee><p><i>"Designed by Derrick Businge</i></p></marquee>
+
+        </div>
+
+    </div>
+</footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        let total = 0;
+        let selectedItems = [];
+
+        const additionalFees = [
+            {name: "Trouser/Skirt (2)", amount: 120000},
+            {name: "Shirt/Blouse (1)", amount: 50000},
+            {name: "T-Shirt (1)", amount: 50000},
+            {name: "Tie (1)", amount: 20000},
+            {name: "Stockings (1)", amount: 15000},
+            {name: "Sweater (1)", amount: 40000},
+            {name: "Sports Wear (1)", amount: 55000}
+        ];
+
+        function populateAdditionalItems() {
+            const container = document.getElementById('additionalItems');
+            container.innerHTML = additionalFees.map(item => `
+                <button class="fee-btn" data-amount="${item.amount}" data-name="${item.name}">
+                    ${item.name}<br><small>${item.amount.toLocaleString()} UGX</small>
+                </button>
+            `).join('');
+
+            container.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btn.classList.toggle('active');
+                    const amount = parseInt(btn.dataset.amount);
+                    const name = btn.dataset.name;
+
+                    if (btn.classList.contains('active')) {
+                        total += amount;
+                        selectedItems.push({name, amount});
+                    } else {
+                        total -= amount;
+                        selectedItems = selectedItems.filter(i => i.name !== name);
+                    }
+                    updateDisplay();
+                });
+            });
+        }
+
+        const classButtons = document.querySelectorAll('#classButtons button');
+        classButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                classButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                calculateBaseFee();
+            });
+        });
+
+        function calculateBaseFee() {
+            const active = document.querySelector('#classButtons .fee-btn.active');
+            if (active) {
+                total = parseInt(active.dataset.amount);
+                selectedItems = selectedItems.filter(item => !item.name.includes('S.'));
+                updateDisplay();
+            }
+        }
+
+        function updateDisplay() {
+            document.getElementById('totalAmount').textContent = total.toLocaleString();
+            document.getElementById('subtotal').textContent = total.toLocaleString();
+
+            const list = document.getElementById('selectedList');
+            list.innerHTML = selectedItems.map(item => `
+                <div class="item-row">
+                    <span>${item.name}</span>
+                    <span>${item.amount.toLocaleString()} UGX</span>
+                </div>
+            `).join('');
+        }
+
+        function clearAll() {
+            total = 0;
+            selectedItems = [];
+            document.querySelectorAll('.fee-btn').forEach(btn => btn.classList.remove('active'));
+            updateDisplay();
+        }
+
+        // ================== HAMBURGER MENU (FIXED) ==================
+        window.onload = () => {
+            populateAdditionalItems();
+
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+
+            if (hamburger && navLinks) {
+                hamburger.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                    hamburger.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+                });
+            }
+        };
+    </script>
+</body>
+</html>

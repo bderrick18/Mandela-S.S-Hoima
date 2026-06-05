@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandela Secondary School Hoima</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700,800" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+   
+    <style>
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 650px;
+            overflow: hidden;
+        }
+        .hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(1, 39, 1, 0.45), rgba(1, 39, 1, 0.58));
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .hero-content h1 {
+            font-size: 3.4rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .btn {
+            padding: 16px 38px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 1.05rem;
+            transition: all 0.4s;
+            text-decoration: none;
+        }
+        .btn-primary { background: var(--gold); color: var(--primary); }
+        .btn-outline { background: transparent; color: white; border: 2px solid white; }
+
+        /* ================== TESTIMONIALS SECTION ================== */
+        .testimonials {
+            padding: 80px 5%;
+            background: #f8f9fa;
+            text-align: center;
+        }
+        .testimonial-slider {
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+        .testimonial-track {
+            display: inline-flex;
+            animation: scrollTestimonials 30s linear infinite;
+        }
+        .testimonial {
+            display: inline-block;
+            width: 380px;
+            margin: 0 15px;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: left;
+            white-space: normal;           /* Important for wrapping */
+            word-wrap: break-word;
+        }
+        .testimonial p {
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            color: #444;
+        }
+        .testimonial strong {
+            display: block;
+            color: var(--primary);
+            margin-top: 1rem;
+        }
+
+        @keyframes scrollTestimonials {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* Hamburger Menu */
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .hamburger {
+            font-size: 1.9rem;
+            color: white;
+            cursor: pointer;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            .nav-links {
+                position: fixed;
+                top: 85px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 85px);
+                background: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 4rem;
+                gap: 2.5rem;
+                transition: all 0.4s ease;
+                z-index: 999;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .testimonial {
+                width: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+     <!-- HEADER -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo.png" 
+                     alt="Mandela Secondary School Logo" 
+                     class="school-logo" style="width: 60px; height: 60px; object-fit: contain;">
+                MANDELA <span>S.S</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="campuses.html">Campuses</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="fees.html">Fees</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <video autoplay muted loop playsinline>
+            <source src="videos/bg.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>Welcome to Mandela Secondary School Hoima</h1>
+                <p style="text-align:center;"><strong>Caring to Achieve</strong> — Excellence • Discipline • Transformation Since 1997</p>
+                <p style="font-size: 1.25rem; text-align:center; max-width: 720px; margin: 0 auto 2rem;">
+                    A leading secondary school in Hoima committed to academic excellence, moral uprightness, and holistic development of every student.
+                </p>
+                <div class="hero-buttons">
+                    <a href="admissions.html" class="btn btn-primary">
+                        <i class="fas fa-graduation-cap"></i> Apply Now 2026
+                    </a>
+                    <a href="about.html" class="btn btn-outline">
+                        <i class="fas fa-info-circle"></i> Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section style="padding: 90px 5%; background: #f8f9fa; text-align:center;">
+        <h2 style="color: var(--primary); margin-bottom: 3rem;">Why Choose Mandela SS, Hoima?</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; max-width: 1200px; margin: 0 auto;">
+            <div style="background:white; padding:2.5rem; border-radius:12px; box-shadow:0 5px 20px rgba(0,0,0,0.08);">
+                <i class="fas fa-book fa-3x" style="color:var(--primary); margin-bottom:1.2rem;"></i>
+                <h3>Academic Excellence</h3>
+                <p>Consistent outstanding performance in national examinations.</p>
+            </div>
+            <div style="background:white; padding:2.5rem; border-radius:12px; box-shadow:0 5px 20px rgba(0,0,0,0.08);">
+                <i class="fas fa-pray fa-3x" style="color:var(--primary); margin-bottom:1.2rem;"></i>
+                <h3>Moral Values</h3>
+                <p>Strong emphasis on discipline, obedience, respect and prayer.</p>
+            </div>
+            <div style="background:white; padding:2.5rem; border-radius:12px; box-shadow:0 5px 20px rgba(0,0,0,0.08);">
+                <i class="fas fa-users fa-3x" style="color:var(--primary); margin-bottom:1.2rem;"></i>
+                <h3>Holistic Growth</h3>
+                <p>Sports, clubs, leadership and talent development.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auto Scroll Testimonials -->
+    <section class="testimonials">
+        <h2 style="color: var(--primary); margin-bottom: 2rem;">What Our Parents & Students Say</h2>
+        <div class="testimonial-slider">
+            <div class="testimonial-track">
+                <div class="testimonial">
+                    <p>"Mandela SS has transformed my daughter. The discipline and academic support are exceptional. She is now more confident and focused."</p>
+                    <strong>— Mrs. Nakato Amina, Parent</strong>
+                </div>
+                <div class="testimonial">
+                    <p>"Best decision we ever made for our son. The teachers are dedicated and the environment is very conducive for learning."</p>
+                    <strong>— Mr. Byaruhanga John, Parent</strong>
+                </div>
+                <div class="testimonial">
+                    <p>"I love the balance between academics and sports. Mandela made me a better leader and student. Highly recommended!"</p>
+                    <strong>— Akello Sarah, S.6 Student</strong>
+                </div>
+                <div class="testimonial">
+                    <p>"The moral values taught here are priceless. My child has improved greatly in both character and academics."</p>
+                    <strong>— Mr. Musinguzi David, Parent</strong>
+                </div>
+
+                <!-- Duplicates for smooth infinite scroll -->
+                <div class="testimonial">
+                    <p>"Mandela SS has transformed my daughter. The discipline and academic support are exceptional. She is now more confident and focused."</p>
+                    <strong>— Mrs. Nakato Amina, Parent</strong>
+                </div>
+                <div class="testimonial">
+                    <p>"Best decision we ever made for our son. The teachers are dedicated and the environment is very conducive for learning."</p>
+                    <strong>— Mr. Byaruhanga John, Parent</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section style="padding: 60px 5%; text-align: center;">
+        <h2 style="color: var(--primary); margin-bottom: 2rem;">
+            <i class="fas fa-map-marker-alt"></i> Our Location
+        </h2>
+        <div class="map-container">
+            <iframe
+                src="https://www.google.com/maps?q=Mandela+Secondary+School+Hoima&output=embed"
+                width="100%"
+                height="420"
+                style="border:0; border-radius:12px;"
+                allowfullscreen=""
+                loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <img src="images/logo.png" alt="Logo">
+                    Mandela <span style="color:#a5d6a7;">SS</span> Hoima
+                </div>
+                <p><i class="fas fa-map-marker-alt"></i> Hoima City, Uganda</p>
+                <p><i class="fas fa-phone"></i> +256 XXX XXX XXX</p>
+                <p><i class="fas fa-envelope"></i> info@mandelass.ac.ug</p>
+            </div>
+            <div class="footer-right">
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p style="text-align:center;">&copy; 2026 Mandela Secondary School Hoima</p>
+                <marquee><p><i>"Designed by Derrick Businge"</i></p></marquee>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if (navLinks.classList.contains('active')) {
+                hamburger.innerHTML = '&times;';
+            } else {
+                hamburger.innerHTML = '☰';
+            }
+        });
+    </script>
+</body>
+</html>

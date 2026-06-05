@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Mandela Secondary School</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Mandela SS</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </nav>
+    </header>
+
+    <div style="max-width: 1200px; margin: 3rem auto; padding: 0 5%;">
+        <h1 style="text-align:center; color:var(--primary);">Photo Gallery</h1>
+        <p style="text-align:center;">Moments from Mandela Secondary School</p>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/600x400/228B22/ffffff?text=Kiryateete+Campus" alt="Kiryateete Campus">
+                <p style="padding:10px; text-align:center;">Kiryateete Campus</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/600x400/1E90FF/ffffff?text=Bujwahya+Campus" alt="Bujwahya Campus">
+                <p style="padding:10px; text-align:center;">Bujwahya Campus</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/600x400/228B22/ffffff?text=Students+in+Class" alt="Students">
+                <p style="padding:10px; text-align:center;">Students in Class</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/600x400/1E90FF/ffffff?text=Sports+Day" alt="Sports">
+                <p style="padding:10px; text-align:center;">Sports Day</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

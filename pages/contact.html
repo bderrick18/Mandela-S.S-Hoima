@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Mandela Secondary School</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Mandela SS</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="campuses.html">Campuses</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="fees.html">Fees</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </nav>
+    </header>
+
+    <div style="max-width: 1100px; margin: 3rem auto; padding: 0 5%;">
+        <h1 style="text-align:center; color:var(--primary);">Contact Us</h1>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 3rem; margin-top: 3rem;">
+            <div>
+                <h2>Get In Touch</h2>
+                <p><strong>General Inquiries:</strong> +256 700 123 456</p>
+                <p><strong>Admissions:</strong> admissions@mandelasshoima.ac.ug</p>
+                <p><strong>Hoima District, Uganda</strong></p>
+
+                <h3>Kiryateete Campus</h3>
+                <p>Kiryateete, Hoima</p>
+
+                <h3>Bujwahya Campus</h3>
+                <p>Bujwahya, Hoima</p>
+            </div>
+
+            <div>
+                <h2>Send Message</h2>
+                <form id="contact-form" style="background:#f9f9f9; padding:2rem; border-radius:10px;">
+                    <input type="text" placeholder="Your Name" required style="width:100%; padding:12px; margin:8px 0;">
+                    <input type="email" placeholder="Your Email" required style="width:100%; padding:12px; margin:8px 0;">
+                    <textarea placeholder="Your Message" rows="6" required style="width:100%; padding:12px; margin:8px 0;"></textarea>
+                    <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("✅ Thank you! Your message has been received.");
+            this.reset();
+        });
+    </script>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

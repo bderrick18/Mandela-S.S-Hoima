@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Mandela SS Hoima</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:1.5rem; padding:3rem 5%; }
+        .gallery img { width:100%; border-radius:8px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Mandela <span>SS</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </nav>
+    </header>
+
+    <section style="padding-top:100px;">
+        <h1 style="text-align:center; color:var(--primary);">Photo Gallery</h1>
+        <div class="gallery">
+            <img src="https://via.placeholder.com/600x400/1e3a2f/ffffff?text=Kiryateete+Campus" alt="Kiryateete">
+            <img src="https://via.placeholder.com/600x400/2a7ab8/ffffff?text=Bujwahya+Campus" alt="Bujwahya">
+            <img src="https://via.placeholder.com/600x400/1e3a2f/ffffff?text=Students" alt="Students">
+            <img src="https://via.placeholder.com/600x400/2a7ab8/ffffff?text=Sports" alt="Sports">
+        </div>
+    </section>
+
+    <footer>
+        <div style="max-width: 1200px; margin: auto; padding: 2rem 5% 1.2rem; text-align: center;">
+            <div class="logo" style="font-size: 2.2rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; gap: 12px;">
+                <img src="images/logo.png" alt="Logo" style="width: 55px; height: 55px;">
+                Mandela <span style="color:#a5d6a7;">SS</span> Hoima
+            </div>
+            <p>Hoima City, Uganda</p>
+            <p>+256 XXX XXX XXX | info@mandelass.ac.ug</p>
+
+            <div class="social-links" style="margin: 2rem 0;">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+
+            <p>&copy; 2026 Mandela Secondary School Hoima. All Rights Reserved.</p>
+            <p style="margin-top: 1rem; opacity: 0.85;">Designed by Derrick Businge</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Hamburger Menu - FIXED & WORKING
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Change icon to X when open
+            if (navLinks.classList.contains('active')) {
+                hamburger.innerHTML = '&times;';
+            } else {
+                hamburger.innerHTML = '☰';
+            }
+        });
+    </script>
+</body>
+</html>

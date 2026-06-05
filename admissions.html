@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Application - Mandela Secondary School Hoima</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+        .apply-hero {
+            padding: 110px 5% 70px;
+            background: linear-gradient(rgba(1, 39, 1, 0.9), rgba(1, 39, 1, 0.9)),
+                        url('images/apply-hero.jpg') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            margin-top: 85px;
+        }
+
+        .form-container {
+            max-width: 1150px;
+            margin: 2.5rem auto;
+            background: white;
+            padding: 2.8rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+        }
+
+        .form-section {
+            margin-bottom: 2.8rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+
+        .uneb-box2 {
+            background: white;
+            color: green;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(46, 125, 50, 0.3);
+            /*border-left: 6px solid var(--primary);*/
+            margin: 3rem auto;
+            max-width: 1100px;
+        }
+
+.about-hero {
+            padding: 100px 5% 40px;
+            background:  url('images/ma.jpg') center/cover no-repeat;
+            color: whitesmoke;
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.3rem;
+        }
+
+        label { font-weight: 600; margin-bottom: 6px; display: block; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; }
+
+        .file-upload {
+            border: 2px dashed #2e7d32;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            background: #f8fff8;
+        }
+
+        .required-note { color: #d32f2f; font-size: 0.9rem; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo.png" alt="Mandela SS Logo" class="school-logo" style="width:55px;height:55px;">
+                Mandela <span>SS</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="campuses.html">Campuses</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="fees.html">Fees</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">☰</div>
+        </nav>
+    </header>
+
+     <!-- Hero & Calculator Content (same as before) -->
+
+<section class="about-hero">
+        <div style="max-width: 1100px; margin: auto;">
+            <h1 style="font-size: 3.3rem; margin-top:0.1rem; margin-bottom: 0.8rem;">Online Application Form</h1>
+            <p style="font-size: 1.35rem; opacity: 0.95; text-align: center">""Caring To Achieve"</p>
+        </div>
+    </section> 
+
+ 
+
+    <div class="form-container">
+        <form id="applicationForm">
+
+            <!-- Student Details -->
+            <div class="form-section">
+                <h2 class="section-title">Student Details</h2>
+                <div class="form-grid">
+                    <div><label>Full Name *</label><input type="text" required></div>
+                    <div>
+                        <label>Class Applying For *</label>
+                        <select id="classSelect" required onchange="updateFileRequirements()">
+                            <option value="">Select Class</option>
+                            <option value="s1">S.1</option>
+                            <option value="s2">S.2</option>
+                            <option value="s3">S.3</option>
+                            <option value="s4">S.4</option>
+                            <option value="s5">S.5</option>
+                            <option value="s6">S.6</option>
+                        </select>
+                    </div>
+                    <div><label>Sex *</label>
+                        <select required><option value="">Select</option><option>Male</option><option>Female</option></select>
+                    </div>
+                    <div><label>Date of Birth *</label><input type="date" id="dob" required onchange="calculateAge()"></div>
+                    <div><label>Age</label><input type="text" id="age" readonly></div>
+
+
+
+                    <div>
+    <label>District *</label>
+    <select id="district" required onchange="handleDistrictChange()">
+        <option value="">Select District</option>
+        <!-- Full list of Ugandan Districts -->
+        <option>Abim</option>
+        <option>Adjumani</option>
+        <option>Agago</option>
+        <option>Alebtong</option>
+        <option>Amolatar</option>
+        <option>Amudat</option>
+        <option>Amuria</option>
+        <option>Amuru</option>
+        <option>Apac</option>
+        <option>Arua</option>
+        <option>Budaka</option>
+        <option>Bududa</option>
+        <option>Bugiri</option>
+        <option>Bugweri</option>
+        <option>Buhweju</option>
+        <option>Buikwe</option>
+        <option>Bukedea</option>
+        <option>Bukomansimbi</option>
+        <option>Bukwo</option>
+        <option>Bulambuli</option>
+        <option>Buliisa</option>
+        <option>Bundibugyo</option>
+        <option>Bunyangabu</option>
+        <option>Bushenyi</option>
+        <option>Busia</option>
+        <option>Butaleja</option>
+        <option>Butambala</option>
+        <option>Butebo</option>
+        <option>Buvuma</option>
+        <option>Buyende</option>
+        <option>Dokolo</option>
+        <option>Gomba</option>
+        <option>Gulu</option>
+        <option>Hoima</option>
+        <option>Ibanda</option>
+        <option>Iganga</option>
+        <option>Isingiro</option>
+        <option>Jinja</option>
+        <option>Kaabong</option>
+        <option>Kabale</option>
+        <option>Kabarole</option>
+        <option>Kagadi</option>
+        <option>Kalangala</option>
+        <option>Kaliro</option>
+        <option>Kalungu</option>
+        <option>Kampala</option>
+        <option>Kamuli</option>
+        <option>Kamwenge</option>
+        <option>Kanungu</option>
+        <option>Kapchorwa</option>
+        <option>Kasese</option>
+        <option>Katakwi</option>
+        <option>Kayunga</option>
+        <option>Kibaale</option>
+        <option>Kiboga</option>
+        <option>Kibuku</option>
+        <option>Kiryandongo</option>
+        <option>Kisoro</option>
+        <option>Kitgum</option>
+        <option>Koboko</option>
+        <option>Kole</option>
+        <option>Kotido</option>
+        <option>Kumi</option>
+        <option>Kwania</option>
+        <option>Kween</option>
+        <option>Kyankwanzi</option>
+        <option>Kyenjojo</option>
+        <option>Lamwo</option>
+        <option>Lira</option>
+        <option>Luuka</option>
+        <option>Luwero</option>
+        <option>Lyantonde</option>
+        <option>Manafwa</option>
+        <option>Maracha</option>
+        <option>Masaka</option>
+        <option>Masindi</option>
+        <option>Mayuge</option>
+        <option>Mbale</option>
+        <option>Mbarara</option>
+        <option>Mitooma</option>
+        <option>Mityana</option>
+        <option>Moroto</option>
+        <option>Moyo</option>
+        <option>Mpigi</option>
+        <option>Mubende</option>
+        <option>Mukono</option>
+        <option>Nakapiripirit</option>
+        <option>Nakaseke</option>
+        <option>Nakasongola</option>
+        <option>Namutumba</option>
+        <option>Namayingo</option>
+        <option>Ntoroko</option>
+        <option>Ntungamo</option>
+        <option>Nwoya</option>
+        <option>Omoro</option>
+        <option>Otuke</option>
+        <option>Oyam</option>
+        <option>Pader</option>
+        <option>Pallisa</option>
+        <option>Rakai</option>
+        <option>Rubanda</option>
+        <option>Rubirizi</option>
+        <option>Rukiga</option>
+        <option>Rukungiri</option>
+        <option>Serere</option>
+        <option>Sheema</option>
+        <option>Soroti</option>
+        <option>Tororo</option>
+        <option>Wakiso</option>
+        <option>Yumbe</option>
+        <option>Zombo</option>
+        <option>Other</option>
+    </select>
+</div>
+<div id="otherDistrict" class="hidden">
+    <label>Specify District *</label>
+    <input type="text" id="otherDistrictInput" required>
+</div>
+
+
+
+                    <div id="otherDistrict" class="hidden"><label>Specify District</label><input type="text"></div>
+                    <div>
+                        <label>LIN</label>
+                        <select onchange="toggleLIN(this)">
+                            <option value="">Has LIN?</option>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                    <div id="linField" class="hidden"><label>Enter LIN</label><input type="text" maxlength="20"></div>
+                    <div><label>NIN</label><input type="text" maxlength="14"></div>
+                    <!-- <div><label>Address</label><textarea rows="2" required></textarea></div> -->
+                </div>
+            </div>
+
+            <!-- Father Details -->
+            <div class="form-section">
+                <h2 class="section-title">
+        Father’s Details 
+        <span style="margin-left: 20px; font-size: 1rem;">
+            <label style="display: inline-flex; align-items: center; margin-right: 15px; font-weight: normal;">
+                <input type="radio" name="fatherStatus" value="alive" checked onchange="toggleParentFields('father')"> 
+                <span style="margin-left: 5px;">Alive</span>
+            </label>
+            <label style="display: inline-flex; align-items: center; font-weight: normal;">
+                <input type="radio" name="fatherStatus" value="deceased" onchange="toggleParentFields('father')"> 
+                <span style="margin-left: 5px;">Deceased</span>
+            </label>
+        </span>
+    </h2>
+
+
+                <div id="fatherFields" class="form-grid">
+                    <div><label>Name *</label><input type="text" class="parent-field" required></div>
+                    <div><label>NIN</label><input type="text"></div>
+                    <div><label>Occupation</label><input type="text"></div>
+                    
+                    <div>
+    <label>District *</label>
+    <select id="district" required onchange="handleDistrictChange()">
+        <option value="">Select District</option>
+        <!-- Full list of Ugandan Districts -->
+        <option>Abim</option>
+        <option>Adjumani</option>
+        <option>Agago</option>
+        <option>Alebtong</option>
+        <option>Amolatar</option>
+        <option>Amudat</option>
+        <option>Amuria</option>
+        <option>Amuru</option>
+        <option>Apac</option>
+        <option>Arua</option>
+        <option>Budaka</option>
+        <option>Bududa</option>
+        <option>Bugiri</option>
+        <option>Bugweri</option>
+        <option>Buhweju</option>
+        <option>Buikwe</option>
+        <option>Bukedea</option>
+        <option>Bukomansimbi</option>
+        <option>Bukwo</option>
+        <option>Bulambuli</option>
+        <option>Buliisa</option>
+        <option>Bundibugyo</option>
+        <option>Bunyangabu</option>
+        <option>Bushenyi</option>
+        <option>Busia</option>
+        <option>Butaleja</option>
+        <option>Butambala</option>
+        <option>Butebo</option>
+        <option>Buvuma</option>
+        <option>Buyende</option>
+        <option>Dokolo</option>
+        <option>Gomba</option>
+        <option>Gulu</option>
+        <option>Hoima</option>
+        <option>Ibanda</option>
+        <option>Iganga</option>
+        <option>Isingiro</option>
+        <option>Jinja</option>
+        <option>Kaabong</option>
+        <option>Kabale</option>
+        <option>Kabarole</option>
+        <option>Kagadi</option>
+        <option>Kalangala</option>
+        <option>Kaliro</option>
+        <option>Kalungu</option>
+        <option>Kampala</option>
+        <option>Kamuli</option>
+        <option>Kamwenge</option>
+        <option>Kanungu</option>
+        <option>Kapchorwa</option>
+        <option>Kasese</option>
+        <option>Katakwi</option>
+        <option>Kayunga</option>
+        <option>Kibaale</option>
+        <option>Kiboga</option>
+        <option>Kibuku</option>
+        <option>Kiryandongo</option>
+        <option>Kisoro</option>
+        <option>Kitgum</option>
+        <option>Koboko</option>
+        <option>Kole</option>
+        <option>Kotido</option>
+        <option>Kumi</option>
+        <option>Kwania</option>
+        <option>Kween</option>
+        <option>Kyankwanzi</option>
+        <option>Kyenjojo</option>
+        <option>Lamwo</option>
+        <option>Lira</option>
+        <option>Luuka</option>
+        <option>Luwero</option>
+        <option>Lyantonde</option>
+        <option>Manafwa</option>
+        <option>Maracha</option>
+        <option>Masaka</option>
+        <option>Masindi</option>
+        <option>Mayuge</option>
+        <option>Mbale</option>
+        <option>Mbarara</option>
+        <option>Mitooma</option>
+        <option>Mityana</option>
+        <option>Moroto</option>
+        <option>Moyo</option>
+        <option>Mpigi</option>
+        <option>Mubende</option>
+        <option>Mukono</option>
+        <option>Nakapiripirit</option>
+        <option>Nakaseke</option>
+        <option>Nakasongola</option>
+        <option>Namutumba</option>
+        <option>Namayingo</option>
+        <option>Ntoroko</option>
+        <option>Ntungamo</option>
+        <option>Nwoya</option>
+        <option>Omoro</option>
+        <option>Otuke</option>
+        <option>Oyam</option>
+        <option>Pader</option>
+        <option>Pallisa</option>
+        <option>Rakai</option>
+        <option>Rubanda</option>
+        <option>Rubirizi</option>
+        <option>Rukiga</option>
+        <option>Rukungiri</option>
+        <option>Serere</option>
+        <option>Sheema</option>
+        <option>Soroti</option>
+        <option>Tororo</option>
+        <option>Wakiso</option>
+        <option>Yumbe</option>
+        <option>Zombo</option>
+        <option>Other</option>
+    </select>
+</div>
+<div id="otherDistrict" class="hidden">
+    <label>Specify District *</label>
+    <input type="text" id="otherDistrictInput" required>
+</div>
+
+
+
+                    <div id="otherDistrict" class="hidden"><label>Specify District</label><input type="text"></div>
+
+                    <div><label>Tel</label><input type="tel"></div>
+                    <div><label>Email</label><input type="email"></div>
+                </div>
+            </div>
+
+            <!-- Mother Details -->
+            <div class="form-section">
+                <h2 class="section-title">
+        Mother’s Details 
+        <span style="margin-left: 20px; font-size: 1rem;">
+            <label style="display: inline-flex; align-items: center; margin-right: 15px; font-weight: normal;">
+                <input type="radio" name="motherStatus" value="alive" checked onchange="toggleParentFields('mother')"> 
+                <span style="margin-left: 5px;">Alive</span>
+            </label>
+            <label style="display: inline-flex; align-items: center; font-weight: normal;">
+                <input type="radio" name="motherStatus" value="deceased" onchange="toggleParentFields('mother')"> 
+                <span style="margin-left: 5px;">Deceased</span>
+            </label>
+        </span>
+    </h2>
+                <div id="motherFields" class="form-grid">
+                    <div><label>Name *</label><input type="text" class="parent-field" required></div>
+                    <div><label>NIN</label><input type="text"></div>
+                    <div><label>Occupation</label><input type="text"></div>
+                  
+
+          <div>
+    <label>District *</label>
+    <select id="district" required onchange="handleDistrictChange()">
+        <option value="">Select District</option>
+        <!-- Full list of Ugandan Districts -->
+        <option>Abim</option>
+        <option>Adjumani</option>
+        <option>Agago</option>
+        <option>Alebtong</option>
+        <option>Amolatar</option>
+        <option>Amudat</option>
+        <option>Amuria</option>
+        <option>Amuru</option>
+        <option>Apac</option>
+        <option>Arua</option>
+        <option>Budaka</option>
+        <option>Bududa</option>
+        <option>Bugiri</option>
+        <option>Bugweri</option>
+        <option>Buhweju</option>
+        <option>Buikwe</option>
+        <option>Bukedea</option>
+        <option>Bukomansimbi</option>
+        <option>Bukwo</option>
+        <option>Bulambuli</option>
+        <option>Buliisa</option>
+        <option>Bundibugyo</option>
+        <option>Bunyangabu</option>
+        <option>Bushenyi</option>
+        <option>Busia</option>
+        <option>Butaleja</option>
+        <option>Butambala</option>
+        <option>Butebo</option>
+        <option>Buvuma</option>
+        <option>Buyende</option>
+        <option>Dokolo</option>
+        <option>Gomba</option>
+        <option>Gulu</option>
+        <option>Hoima</option>
+        <option>Ibanda</option>
+        <option>Iganga</option>
+        <option>Isingiro</option>
+        <option>Jinja</option>
+        <option>Kaabong</option>
+        <option>Kabale</option>
+        <option>Kabarole</option>
+        <option>Kagadi</option>
+        <option>Kalangala</option>
+        <option>Kaliro</option>
+        <option>Kalungu</option>
+        <option>Kampala</option>
+        <option>Kamuli</option>
+        <option>Kamwenge</option>
+        <option>Kanungu</option>
+        <option>Kapchorwa</option>
+        <option>Kasese</option>
+        <option>Katakwi</option>
+        <option>Kayunga</option>
+        <option>Kibaale</option>
+        <option>Kiboga</option>
+        <option>Kibuku</option>
+        <option>Kiryandongo</option>
+        <option>Kisoro</option>
+        <option>Kitgum</option>
+        <option>Koboko</option>
+        <option>Kole</option>
+        <option>Kotido</option>
+        <option>Kumi</option>
+        <option>Kwania</option>
+        <option>Kween</option>
+        <option>Kyankwanzi</option>
+        <option>Kyenjojo</option>
+        <option>Lamwo</option>
+        <option>Lira</option>
+        <option>Luuka</option>
+        <option>Luwero</option>
+        <option>Lyantonde</option>
+        <option>Manafwa</option>
+        <option>Maracha</option>
+        <option>Masaka</option>
+        <option>Masindi</option>
+        <option>Mayuge</option>
+        <option>Mbale</option>
+        <option>Mbarara</option>
+        <option>Mitooma</option>
+        <option>Mityana</option>
+        <option>Moroto</option>
+        <option>Moyo</option>
+        <option>Mpigi</option>
+        <option>Mubende</option>
+        <option>Mukono</option>
+        <option>Nakapiripirit</option>
+        <option>Nakaseke</option>
+        <option>Nakasongola</option>
+        <option>Namutumba</option>
+        <option>Namayingo</option>
+        <option>Ntoroko</option>
+        <option>Ntungamo</option>
+        <option>Nwoya</option>
+        <option>Omoro</option>
+        <option>Otuke</option>
+        <option>Oyam</option>
+        <option>Pader</option>
+        <option>Pallisa</option>
+        <option>Rakai</option>
+        <option>Rubanda</option>
+        <option>Rubirizi</option>
+        <option>Rukiga</option>
+        <option>Rukungiri</option>
+        <option>Serere</option>
+        <option>Sheema</option>
+        <option>Soroti</option>
+        <option>Tororo</option>
+        <option>Wakiso</option>
+        <option>Yumbe</option>
+        <option>Zombo</option>
+        <option>Other</option>
+    </select>
+</div>
+<div id="otherDistrict" class="hidden">
+    <label>Specify District *</label>
+    <input type="text" id="otherDistrictInput" required>
+</div>
+
+
+                    <div><label>Tel</label><input type="tel"></div>
+                    <div><label>Email</label><input type="email"></div>
+                </div>
+            </div>
+
+            <!-- Guardian Details -->
+            <div class="form-section">
+                <h2 class="section-title">Guardian’s Details (If Any)</h2>
+                <div class="form-grid">
+                    <div><label>Name</label><input type="text"></div>
+                    <div><label>NIN</label><input type="text"></div>
+                    <div><label>Occupation</label><input type="text"></div>
+                              <div>
+    <label>District *</label>
+    <select id="district" required onchange="handleDistrictChange()">
+        <option value="">Select District</option>
+        <!-- Full list of Ugandan Districts -->
+        <option>Abim</option>
+        <option>Adjumani</option>
+        <option>Agago</option>
+        <option>Alebtong</option>
+        <option>Amolatar</option>
+        <option>Amudat</option>
+        <option>Amuria</option>
+        <option>Amuru</option>
+        <option>Apac</option>
+        <option>Arua</option>
+        <option>Budaka</option>
+        <option>Bududa</option>
+        <option>Bugiri</option>
+        <option>Bugweri</option>
+        <option>Buhweju</option>
+        <option>Buikwe</option>
+        <option>Bukedea</option>
+        <option>Bukomansimbi</option>
+        <option>Bukwo</option>
+        <option>Bulambuli</option>
+        <option>Buliisa</option>
+        <option>Bundibugyo</option>
+        <option>Bunyangabu</option>
+        <option>Bushenyi</option>
+        <option>Busia</option>
+        <option>Butaleja</option>
+        <option>Butambala</option>
+        <option>Butebo</option>
+        <option>Buvuma</option>
+        <option>Buyende</option>
+        <option>Dokolo</option>
+        <option>Gomba</option>
+        <option>Gulu</option>
+        <option>Hoima</option>
+        <option>Ibanda</option>
+        <option>Iganga</option>
+        <option>Isingiro</option>
+        <option>Jinja</option>
+        <option>Kaabong</option>
+        <option>Kabale</option>
+        <option>Kabarole</option>
+        <option>Kagadi</option>
+        <option>Kalangala</option>
+        <option>Kaliro</option>
+        <option>Kalungu</option>
+        <option>Kampala</option>
+        <option>Kamuli</option>
+        <option>Kamwenge</option>
+        <option>Kanungu</option>
+        <option>Kapchorwa</option>
+        <option>Kasese</option>
+        <option>Katakwi</option>
+        <option>Kayunga</option>
+        <option>Kibaale</option>
+        <option>Kiboga</option>
+        <option>Kibuku</option>
+        <option>Kiryandongo</option>
+        <option>Kisoro</option>
+        <option>Kitgum</option>
+        <option>Koboko</option>
+        <option>Kole</option>
+        <option>Kotido</option>
+        <option>Kumi</option>
+        <option>Kwania</option>
+        <option>Kween</option>
+        <option>Kyankwanzi</option>
+        <option>Kyenjojo</option>
+        <option>Lamwo</option>
+        <option>Lira</option>
+        <option>Luuka</option>
+        <option>Luwero</option>
+        <option>Lyantonde</option>
+        <option>Manafwa</option>
+        <option>Maracha</option>
+        <option>Masaka</option>
+        <option>Masindi</option>
+        <option>Mayuge</option>
+        <option>Mbale</option>
+        <option>Mbarara</option>
+        <option>Mitooma</option>
+        <option>Mityana</option>
+        <option>Moroto</option>
+        <option>Moyo</option>
+        <option>Mpigi</option>
+        <option>Mubende</option>
+        <option>Mukono</option>
+        <option>Nakapiripirit</option>
+        <option>Nakaseke</option>
+        <option>Nakasongola</option>
+        <option>Namutumba</option>
+        <option>Namayingo</option>
+        <option>Ntoroko</option>
+        <option>Ntungamo</option>
+        <option>Nwoya</option>
+        <option>Omoro</option>
+        <option>Otuke</option>
+        <option>Oyam</option>
+        <option>Pader</option>
+        <option>Pallisa</option>
+        <option>Rakai</option>
+        <option>Rubanda</option>
+        <option>Rubirizi</option>
+        <option>Rukiga</option>
+        <option>Rukungiri</option>
+        <option>Serere</option>
+        <option>Sheema</option>
+        <option>Soroti</option>
+        <option>Tororo</option>
+        <option>Wakiso</option>
+        <option>Yumbe</option>
+        <option>Zombo</option>
+        <option>Other</option>
+    </select>
+</div>
+<div id="otherDistrict" class="hidden">
+    <label>Specify District *</label>
+    <input type="text" id="otherDistrictInput" required>
+</div>
+                    <div><label>Tel</label><input type="tel"></div>
+                    <div><label>Email</label><input type="email"></div>
+                </div>
+            </div>
+
+            <!-- Other Information -->
+            <div class="form-section">
+                <h2 class="section-title">Other Information</h2>
+                <div class="form-grid">
+                    <div><label>Residence while schooling</label><input type="text" value="Boarding" readonly></div>
+                    <div><label>Any disability / health problem</label><textarea rows="2"></textarea></div>
+                    <div><label>Hobbies</label><input type="text"></div>
+                    
+
+
+<div>
+    <label>Games Played (Select all that apply)</label>
+    <div class="checkbox-group" style="display: grid; text-align: center; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 4px; margin-top: 4px; padding: 8px; background: #f8f9fa; border-radius: 8px;">
+        <label style="margin: 0; font-weight: normal;"><input type="checkbox" name="games" value="Football"> Football</label>
+        <label style="margin: 0; font-weight: normal;"><input type="checkbox" name="games" value="Netball"> Netball</label>
+        <label style="margin: 0; font-weight: normal;"><input type="checkbox" name="games" value="Volleyball"> Volleyball</label>
+        <label style="margin: 0; font-weight: normal;"><input type="checkbox" name="games" value="Basketball"> Basketball</label>
+        <label style="margin: 0; font-weight: normal;"><input type="checkbox" name="games" value="Athletics"> Athletics</label>
+        <!-- <label style="margin: 0; font-weight: normal;"><input type="checkbox" name="games" value="Handball"> Handball</label> -->
+   <!--      <label style="margin: 0; font-weight: normal;"><input type="checkbox" name="games" value="Chess"> Chess</label>
+        <label style="margin: 0; font-weight: normal;"><input type="checkbox" name="games" value="Debate"> Debate</label> -->
+        <!-- <label style="margin: 0; font-weight: normal;"><input type="checkbox" name="games" value="Rugby"> Rugby</label> -->
+        <!-- <label style="margin: 0; font-weight: normal;"><input type="checkbox" name="games" value="Badminton"> Badminton</label> -->
+    </div>
+</div>
+
+
+
+
+                    <div>
+                        <label>Who pays school fees?</label>
+                        <select id="feePayer" onchange="toggleSponsor()">
+                            <option>Father</option>
+                            <option>Mother</option>
+                            <option>Both Parents</option>
+                            <option>Sponsor</option>
+                        </select>
+                    </div>
+                    <div id="sponsorField" class="hidden">
+                        <label>Sponsor Name</label>
+                        <input type="text">
+                    </div>
+                    <div><label>Contact of Fee Payer *</label><input type="tel" required></div>
+                </div>
+            </div>
+
+            <!-- Academic Documents -->
+            <div class="form-section">
+                <h2 class="section-title">Upload Academic Documents</h2>
+                <div class="form-grid">
+                    <div>
+                        <label>P.L.E Results <span id="pleRequired" class="required-note"></span></label>
+                        <div class="file-upload">
+                            <i class="fas fa-cloud-upload-alt" style="font-size:2rem;color:#2e7d32"></i>
+                            <p><strong>Upload P.L.E Slip / Certificate</strong></p>
+                            <input type="file" id="pleFile" accept="image/*,.pdf">
+                        </div>
+                    </div>
+                    <div>
+                        <label>U.C.E Results <span id="uceRequired" class="required-note"></span></label>
+                        <div class="file-upload">
+                            <i class="fas fa-cloud-upload-alt" style="font-size:2rem;color:#2e7d32"></i>
+                            <p><strong>Upload U.C.E Slip / Certificate</strong></p>
+                            <input type="file" id="uceFile" accept="image/*,.pdf">
+                        </div>
+                    </div>
+                    <div>
+                        <label>Previous Term Report <span id="termRequired" class="required-note"></span></label>
+                        <div class="file-upload">
+                            <i class="fas fa-cloud-upload-alt" style="font-size:2rem;color:#2e7d32"></i>
+                            <p><strong>Upload Latest Report Card</strong></p>
+                            <input type="file" id="termFile" accept="image/*,.pdf">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+<!-- CAPTCHA -->
+            <div class="form-section">
+                <h2 class="section-title">Security Verification</h2>
+                <div class="captcha-box">
+                    <label><strong>Solve this to prove you're human:</strong></label>
+                    <p id="captchaQuestion" style="font-size:1.3rem; font-weight:600; margin:15px 0;"></p>
+                    <input type="text" id="captchaAnswer" placeholder="Enter answer here" required style="width:200px;">
+                    <button type="button" onclick="refreshCaptcha()" style="margin-left:10px; padding:8px 15px;">Refresh</button>
+                </div>
+            </div>
+
+
+            <!-- Declaration -->
+            <div class="declaration" style="margin-top:2rem;">
+                <h3>Declaration</h3>
+                <p>I confirm that the information given on this form is correct to the best of my knowledge.</p>
+                <div class="form-grid">
+                    <div><label>Student’s Name</label><input type="text" required></div>
+                    <div><label>Parent/Guardian Name</label><input type="text" required></div>
+                </div>
+            </div>
+
+            <center style="margin-top: 2.5rem;">
+                <button type="button" onclick="clearForm()" 
+                        style="background:#666; color:white; padding:14px 32px; border:none; border-radius:50px; margin-right:20px; cursor:pointer;">
+                    <i class="fas fa-trash"></i> Clear Form
+                </button>
+                
+                <button type="submit" 
+                        style="background:#2e7d32; color:white; padding:14px 40px; border:none; border-radius:50px; cursor:pointer; font-size:1.1rem;">
+                    <i class="fas fa-paper-plane"></i> Submit Application
+                </button>
+               
+                <!-- Print / Save as PDF Button -->
+    <button type="button" onclick="printBlankForm()" 
+            style="background:#1e88e5; color:white; padding:14px 32px; border:none; border-radius:50px; margin-left:12px; cursor:pointer;">
+        <i class="fas fa-print"></i> Print / Save as PDF
+    </button>
+
+            </center> 
+
+
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+    <div class="footer-container">
+
+        <!-- Left Column -->
+        <div class="footer-left">
+            <div class="footer-logo">
+                <img src="images/logo.png" alt="Logo">
+                Mandela <span style="color:#a5d6a7;">SS</span> Hoima
+            </div>
+
+            <p>
+    <i class="fas fa-map-marker-alt"></i>
+    Hoima City, Uganda
+</p>
+
+<p>
+    <i class="fas fa-phone"></i>
+    +256 XXX XXX XXX
+</p>
+
+<p>
+    <i class="fas fa-envelope"></i>
+    info@mandelass.ac.ug
+</p>
+        </div>
+
+        <!-- Right Column -->
+        <div class="footer-right">
+
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+                <!-- X (Twitter) -->
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                 
+            </div>
+
+            <p style="text-align:center;">&copy; 2026 Mandela Secondary School Hoima </p><marquee><p><i>"Designed by Derrick Businge</i></p></marquee>
+
+        </div>
+
+    </div>
+</footer>
+
+
+    <script src="js/main.js"></script>
+    <script>
+
+// Generate CAPTCHA
+        function generateCaptcha() {
+            captchaNum1 = Math.floor(Math.random() * 12) + 1;
+            captchaNum2 = Math.floor(Math.random() * 12) + 1;
+            document.getElementById('captchaQuestion').textContent = `${captchaNum1} + ${captchaNum2} = ?`;
+        }
+
+        function refreshCaptcha() {
+            generateCaptcha();
+            document.getElementById('captchaAnswer').value = '';
+        }
+
+
+        // Hamburger Menu
+        window.onload = () => {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                hamburger.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+            });
+        };
+
+        function calculateAge() {
+            const dob = document.getElementById('dob').value;
+            if (dob) {
+                const birth = new Date(dob);
+                const age = new Date().getFullYear() - birth.getFullYear();
+                document.getElementById('age').value = age;
+            }
+        }
+
+        function toggleLIN(select) {
+            document.getElementById('linField').classList.toggle('hidden', select.value !== 'yes');
+        }
+
+        function toggleParentFields(parent) {
+            const fields = document.getElementById(parent + 'Fields');
+            fields.classList.toggle('hidden', document.querySelector(`input[name="${parent}Status"]:checked`).value === 'deceased');
+        }
+
+        function toggleSponsor() {
+            document.getElementById('sponsorField').classList.toggle('hidden', 
+                document.getElementById('feePayer').value !== 'Sponsor');
+        }
+
+        function updateFileRequirements() {
+            const cls = document.getElementById('classSelect').value;
+            
+            document.getElementById('pleRequired').textContent = '';
+            document.getElementById('uceRequired').textContent = '';
+            document.getElementById('termRequired').textContent = '';
+
+            if (cls === 's5' || cls === 's6') {
+                document.getElementById('uceFile').required = true;
+                document.getElementById('termFile').required = true;
+                document.getElementById('uceRequired').textContent = '*';
+                document.getElementById('termRequired').textContent = '*';
+            } else if (cls) {
+                document.getElementById('pleFile').required = true;
+                document.getElementById('termFile').required = true;
+                document.getElementById('pleRequired').textContent = '*';
+                document.getElementById('termRequired').textContent = '*';
+            }
+        }
+
+
+function handleDistrictChange() {
+    const districtSelect = document.getElementById('district');
+    const otherDistrictDiv = document.getElementById('otherDistrict');
+    const otherInput = document.getElementById('otherDistrictInput');
+
+    if (districtSelect.value === "Other") {
+        otherDistrictDiv.classList.remove('hidden');
+        otherInput.required = true;
+    } else {
+        otherDistrictDiv.classList.add('hidden');
+        otherInput.required = false;
+    }
+}
+
+// Add this to your window.onload
+window.onload = () => {
+    // ... existing code ...
+
+    // Make sure to call this when district changes
+    document.getElementById('district').addEventListener('change', handleDistrictChange);
+};
+
+
+//clear form
+function clearForm() {
+            if (confirm("⚠️ Are you sure you want to clear the entire form?\n\nAll data will be lost.")) {
+                document.getElementById('applicationForm').reset();
+                alert("✅ Form has been cleared.");
+            }
+        }
+
+// Download Blank Application Form
+// Print Blank Application Form
+function printBlankForm() {
+    if (confirm("🖨️ Open Print Dialog?\n\nYou can choose to Print or Save as PDF from the print window.")) {
+        const originalContent = document.body.innerHTML;
+        
+        // Create a clean print version
+        // Print Blank Application Form
+// function printBlankForm() {
+//     if (confirm("🖨️ Open Print Dialog?\n\nYou can choose to Print or Save as PDF from the print window.")) {
+//         const originalContent = document.body.innerHTML;
+       
+        // Create a clean print version
+        const printContent = `
+            <div style="padding: 40px; font-family: Arial, sans-serif; max-width: 1000px; margin: auto; line-height: 1.6;">
+                
+                <!-- Header -->
+               <!-- Updated Header with Logo -->
+        <div style="text-align: center; margin-bottom: 40px;">
+            <!-- School Logo -->
+            <div style="margin-bottom: 15px;">
+                <img src="images/logo.png" 
+                     alt="Mandela Secondary School Logo" 
+                     style="width: 120px; height: 120px;  ">
+            </div>
+            
+            <h1 style="color: #1e3a2f; margin: 0; font-size: 28px; font-weight: bold;">
+                MANDELA SECONDARY SCHOOL HOIMA
+            </h1>
+            <h3 style="font-size: 18px; margin: 8px 0 5px 0; font-weight: bold; color: #1e3a2f;">
+                "Caring to Achieve"
+            </h3>
+            <h4 style="margin: 5px 0; color: #444; font-size: 15px;">
+                Kiryateete West, Hoima • Uganda
+            </h4>
+            <h4 style="margin: 5px 0; color: #444; font-size: 15px;">
+                Contact: +256 XXX XXX XXX
+            </h4>
+        </div>
+                
+                <hr style="border: 2px solid #1e3a2f; margin: 25px 0;">
+                
+                <h2 style="text-align: center; color: #1e3a2f; margin-bottom: 30px;">STUDENT APPLICATION FORM</h2>
+
+                <!-- Student Details -->
+                <h3 style="color: #1e3a2f; border-bottom: 2px solid #1e3a2f; padding-bottom: 8px;">Student Details</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px;">
+                    <tr><td style="padding: 10px 0; width: 180px;"><strong>Full Name:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>Class Applying For:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">S.1 ☐  &nbsp; S.2 ☐  &nbsp; S.3 ☐  &nbsp; S.4 ☐  &nbsp; S.5 ☐  &nbsp; S.6 ☐ </td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>Sex:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">Male  ☐ &nbsp;&nbsp;&nbsp; Female ☐ </td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>Date of Birth:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>Age:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>District of Origin:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+            <tr><td style="padding: 10px 0;"><strong>Student LIN:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+            <tr><td style="padding: 10px 0;"><strong>Student NIN:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+            <tr><td>&nbsp</td></tr><td>&nbsp</td><tr><td>&nbsp</td><td>&nbsp</td></tr>
+            <tr><td>&nbsp</td></tr><td>&nbsp</td><tr><td>&nbsp</td><td>&nbsp</td></tr>
+                </table>
+
+               
+<p></p><p></p>
+<p></p>
+
+                <!-- Father’s Details -->
+                <h3 style="color: #1e3a2f; border-bottom: 2px solid #1e3a2f; padding-bottom: 8px; margin-top: 35px;">Father’s Details</h3></br>
+                <p><strong>Status:</strong> Alive ☐ &nbsp;&nbsp; Deceased ☐</p>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px;">
+                    <tr><td style="padding: 10px 0; width: 180px;"><strong>Name:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>NIN:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>Occupation:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>District:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>Telephone:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>Email:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+            <tr><td>&nbsp</td></tr><td>&nbsp</td><tr><td>&nbsp</td><td>&nbsp</td></tr>
+                </table>
+
+                <!-- Mother’s Details -->
+                <h3 style="color: #1e3a2f; border-bottom: 2px solid #1e3a2f; padding-bottom: 8px; margin-top: 35px;">Mother’s Details</h3></br>
+                <p><strong>Status:</strong> Alive ☐ &nbsp;&nbsp; Deceased ☐</p>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px;">
+                    <tr><td style="padding: 10px 0; width: 180px;"><strong>Name:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>NIN:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>Occupation:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>District:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>Telephone:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>Email:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+            <tr><td>&nbsp</td></tr><td>&nbsp</td><tr><td>&nbsp</td><td>&nbsp</td></tr>
+             
+                </table>
+
+                <!-- Guardian’s Details -->
+                </br><h3 style="color: #1e3a2f; border-bottom: 2px solid #1e3a2f; padding-bottom: 8px; margin-top: 35px;">Guardian’s Details (If Any)</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px;">
+                    <tr><td style="padding: 10px 0; width: 180px;"><strong>Name:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>NIN:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>Occupation:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>District:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>Telephone:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>Email:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+            <tr><td>&nbsp</td></tr><td>&nbsp</td><tr><td>&nbsp</td><td>&nbsp</td></tr>
+                </table>
+
+                <!-- Other Information -->
+                <h3 style="color: #1e3a2f; border-bottom: 2px solid #1e3a2f; padding-bottom: 8px; margin-top: 35px;">Other Information</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px;">
+                    <tr><td style="padding: 10px 0; width: 220px;"><strong>Residence while schooling:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0; vertical-align: top;"><strong>Any disability / health problem:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999; height: 60px;">&nbsp</td></tr>
+                    <tr><td style="padding: 10px 0;"><strong>Hobbies:</strong></td><td style="padding: 10px 0; border-bottom: 1px solid #999;">&nbsp</td></tr>
+         
+                </table>
+                <p>&nbsp</p>
+                <p><strong>Games Played:</strong> Football ☐ &nbsp; Netball ☐ &nbsp; Volleyball ☐ &nbsp; Basketball ☐ &nbsp; Athletics ☐</p>
+                <p>&nbsp</p>
+                <p style="margin-top: 20px;"><strong>Who pays school fees?</strong> &nbsp; Father ☐ &nbsp; Mother ☐ &nbsp; Both Parents ☐ &nbsp; Sponsor ☐</p>
+                <p><strong>Contact of Fee Payer:</strong> _______________________________</p>  
+
+
+
+                <!-- Declaration -->
+                <div style="margin-top: 60px; border-top: 2px solid #1e3a2f; padding-top: 30px;">
+                      <p>&nbsp</p>  <p>&nbsp</p>
+                    <h3 style="color: #1e3a2f;">Declaration</h3><br>
+            <hr style="font-weight:30%;height: 5px; background-color:black"></hr>
+                    <p style="margin: 20px 0;">I confirm that the information given on this form is correct to the best of my knowledge.</p>
+                    
+                    <table style="width: 100%; margin-top: 40px;">
+                        <tr>
+                            <td style="width: 50%; padding: 10px 0;">
+                                Student’s Name & Signature: <br><br>
+                                ________________________________________<br><br>
+                                <small>Date: ________________</small>
+                            </td>
+                            <td style="width: 50%; padding: 10px 0;">
+                                Parent/Guardian Name & Signature: <br><br>
+                                ________________________________________<br><br>
+                                <small>Date: ________________</small>
+                            </td>
+                        </tr>
+            <tr><td>&nbsp</td></tr><td>&nbsp</td><tr><td>&nbsp</td><td>&nbsp</td></tr>
+                    </table>
+                </div>
+
+
+<!-- IMPORTANT NOTE / CAUTION -->
+                <div style="background-color: #fff4e5; border: 2px solid #e68a00; padding: 20px; margin: 35px 0; border-radius: 8px;">
+                    <strong style="color: #d35400; font-size: 1.1rem;">📌 IMPORTANT NOTE</strong><br><br>
+                    <strong>Applicants must attach clear photocopies of the following documents:</strong><br><br>
+                    • P.L.E Results Slip / Certificate<br>
+                    • U.C.E Results Slip / Certificate (where applicable)<br>
+                    • Latest / Previous Term Report Card<br><br>
+                    <em>Applications without these documents will not be considered.</em>
+                </div>
+
+                <p style="text-align: center; margin-top: 60px; color: #777; font-size: 0.9rem;">
+                    Mandela Secondary School Hoima •<br>
+                    This form must be filled in ink and submitted to the Headteacher's Office.
+                </p>
+            </div>
+        `;
+        
+//         document.body.innerHTML = printContent;
+//         window.print();
+       
+//         // Restore original page
+//         setTimeout(() => {
+//             document.body.innerHTML = originalContent;
+//             window.location.reload(); // Refresh to restore all event listeners
+//         }, 500);
+//     }
+// }
+
+        document.body.innerHTML = printContent;
+        window.print();
+        
+        // Restore original page
+        setTimeout(() => {
+            document.body.innerHTML = originalContent;
+            window.location.reload(); // Refresh to restore all event listeners
+        }, 500);
+    }
+}
+
+
+        // Submit Form with Confirmation
+        document.getElementById('applicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const userAnswer = parseInt(document.getElementById('captchaAnswer').value);
+            const correctAnswer = captchaNum1 + captchaNum2;
+
+            if (userAnswer !== correctAnswer) {
+                alert("❌ Incorrect CAPTCHA answer. Please try again.");
+                refreshCaptcha();
+                return;
+            }
+
+            if (confirm("✅ Are you sure you want to submit this application?\n\nYou cannot edit it after submission.")) {
+                alert("🎉 Application Submitted Successfully!\n\nThank you for applying to Mandela Secondary School Hoima.\nWe will review your documents and contact you soon.");
+            }
+        });
+    </script>
+</body>
+</html>
